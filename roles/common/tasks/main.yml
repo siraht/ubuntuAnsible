@@ -1,4 +1,17 @@
 ---
+- name: Create the login user's SSH directory
+  file:
+    path: "{{ ansible_facts['env']['HOME'] }}/.ssh"
+    state: directory
+    mode: '0700'
+
+- name: Authorize the MacBook hybrid key alongside GitHub-synced keys
+  lineinfile:
+    path: "{{ ansible_facts['env']['HOME'] }}/.ssh/authorized_keys2"
+    line: "{{ lookup('url', 'https://raw.githubusercontent.com/siraht/machinesetup/e75080e3db49819aae03fe83eb3254e10422bbb1/ssh/macbook.pub') }}"
+    create: yes
+    mode: '0600'
+
 - name: Include variables
   include_vars:
     dir: vars
